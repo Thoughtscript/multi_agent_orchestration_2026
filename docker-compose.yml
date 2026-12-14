@@ -1,0 +1,52 @@
+services:
+  api:
+    build: .
+    command: python -m api.server
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  order-agent:
+    build: .
+    command: python -m agents.server
+    environment:
+      AGENT_ROLE: order
+      SUPPORT_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  policy-agent:
+    build: .
+    command: python -m agents.server
+    environment:
+      AGENT_ROLE: policy
+      SUPPORT_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  supervisor:
+    build: .
+    command: python -m supervisor.main
+    environment:
+      ORDER_ID: ${ORDER_ID:-ORD-1001}
+      ORDER_AGENT_URL: http://order-agent:8001/ws
+      POLICY_AGENT_URL: http://policy-agent:8001/ws
+    depends_on:
+      order-agent:
+        condition: service_healthy
+      policy-agent:
+        condition: service_healthy
