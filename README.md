@@ -3,6 +3,8 @@
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
 [![LangGraph 1.x](https://img.shields.io/badge/LangGraph-1.x-1C3C3C)](https://docs.langchain.com/oss/python/langgraph/overview)
 
+> A.I. assisted development in prep for various interviews, courses, exams.
+
 An offline-first Python example using a LangGraph supervisor, two specialist agents, and a REST API with fictional customer-support data. The supervisor communicates with agents over WebSockets; the agents retrieve information from the API.
 
 ```text
