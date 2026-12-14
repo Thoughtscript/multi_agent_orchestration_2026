@@ -21,7 +21,9 @@ Request ──> LangGraph supervisor            │                 │
                          WebSocket
 ```
 
-The supervisor asks the order agent for status, then the policy agent for the return policy, and combines their results. Each streams progress events followed by a result or error. These are deterministic Python agents, **not LLMs**; WebSocket events are streamed, but API responses are received as a whole.
+The supervisor asks the order agent for status, then the policy agent for the return policy, and combines their results. Each streams progress events followed by a result or error. 
+
+> **Importantly**: these are deterministic Python agents, **not LLMs**; WebSocket events are streamed, but API responses are received as a whole.
 
 ## Run
 
